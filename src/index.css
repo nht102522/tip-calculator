@@ -1,0 +1,120 @@
+/* 1. External Imports must be at the very top */
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;700;800;900&family=Palanquin:wght@100;200;300;400;500;600;700&display=swap");
+
+/* 2. Single Tailwind Import is all you need in v4.x */
+@import "tailwindcss";
+
+/* 3. Theme Configuration (@theme) - Defines all design tokens */
+@theme {
+  /* FONT SIZE (fontSize) and Line Height */
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+
+  --text-base: 16px;
+  --text-base--line-height: 19.5px;
+
+  --text-lg: 18px;
+  --text-lg--line-height: 21.94px;
+
+  --text-xl: 20px;
+  --text-xl--line-height: 24.38px;
+
+  --text-2xl: 24px;
+  --text-2xl--line-height: 29.26px;
+
+  --text-3xl: 28px;
+  --text-3xl--line-height: 50px;
+
+  --text-4xl: 48px;
+  --text-4xl--line-height: 58px;
+
+  --text-8xl: 96px;
+  --text-8xl--line-height: 106px;
+
+  /* FONT FAMILY (fontFamily) */
+  --font-palanquin: Palanquin, sans-serif;
+  --font-montserrat: Montserrat, sans-serif;
+
+  /* COLORS (colors) */
+  --color-primary: #eceeff;
+  --color-coral-red: #ff6452;
+  --color-slate-gray: #6d6d6d;
+  --color-pale-blue: #f5f6ff;
+  --color-white-400: rgba(255, 255, 255, 0.8);
+
+  /* BREAKPOINTS (screens) */
+  --breakpoint-wide: 1440px;
+}
+
+/* 4. Global Base Styles (Standard CSS) */
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+  }
+}
+/* 5. Custom Components (@component) */
+/* These are complex classes (like v3's @layer components) */
+
+@component max-container {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+@component input {
+  @apply sm:flex-1 max-sm:w-full text-base leading-normal text-slate-gray pl-5 max-sm:p-5 outline-none sm:border-none border max-sm:border-slate-gray max-sm:rounded-full;
+}
+
+/* 6. Custom Utilities (@utility) */
+/* These are single-purpose classes (like v3's @layer utilities) */
+
+@utility padding {
+  @apply sm:px-16 px-8 sm:py-24 py-12;
+}
+
+@utility padding-x {
+  @apply sm:px-16 px-8;
+}
+
+@utility padding-y {
+  @apply sm:py-24 py-12;
+}
+
+@utility padding-l {
+  @apply sm:pl-16 pl-8;
+}
+
+@utility padding-r {
+  @apply sm:pr-16 pr-8;
+}
+
+@utility padding-t {
+  @apply sm:pt-24 pt-12;
+}
+
+@utility padding-b {
+  @apply sm:pb-24 pb-12;
+}
+
+@utility info-text {
+  @apply font-montserrat text-slate-gray text-lg leading-7;
+}
+
+/* BOX SHADOW (boxShadow) */
+@utility shadow-3xl {
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* BACKGROUND IMAGE (backgroundImage) */
+@utility bg-hero {
+  background-image: url("assets/images/collection-background.svg");
+}
+
+@utility bg-card {
+  background-image: url("assets/images/thumbnail-background.svg");
+}
